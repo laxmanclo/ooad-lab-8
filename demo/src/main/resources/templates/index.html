@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+    <h2>Student Registration Form</h2> <div th:if="${error}" style="color: red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form action="#" th:action="@{/api/students}" th:object="${newStudent}" method="POST"> <label>Name:</label>
+        <input type="text" th:field="*{name}" required /> <br><br>
+        
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required /> <br><br>
+        
+        <label>Course:</label>
+        <select th:field="*{course}" required> <option value="Computer Science">Computer Science</option>
+            <option value="Data Science">Data Science</option>
+            <option value="AI/ML">AI/ML</option>
+        </select>
+        <br><br>
+        
+        <button type="submit">Submit</button> </form>
+
+    <hr>
+
+    <h2>Student List</h2> <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th> <th>Name</th> <th>Email</th> <th>Course</th> </tr>
+        </thead>
+        <tbody>
+            <tr th:each="student : ${listStudents}">
+                <td th:text="${student.id}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.email}"></td>
+                <td th:text="${student.course}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
